@@ -1,0 +1,432 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090e18;
+    color: #f1f5f9;
+    font-family: Arial, sans-serif;
+}
+
+.topbar {
+    height: 75px;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #101827;
+    border-bottom: 1px solid #253044;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+    background: #16b88a;
+    color: #071a17;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 10px;
+}
+
+.logo span {
+    display: none;
+}
+
+.topbar h2 {
+    font-size: 19px;
+}
+
+.topbar h2 span {
+    color: #16b88a;
+}
+
+.top-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.demo-label {
+    background: #173b35;
+    color: #39d6a8;
+    padding: 9px 13px;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.reset-btn {
+    background: #29364b;
+    border: 0;
+    color: white;
+    padding: 9px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 125px);
+}
+
+.sidebar {
+    width: 220px;
+    background: #101827;
+    padding: 25px 15px;
+    border-right: 1px solid #253044;
+    flex-shrink: 0;
+}
+
+.sidebar a {
+    display: block;
+    color: #9ba9bc;
+    text-decoration: none;
+    padding: 15px;
+    margin-bottom: 8px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #18352f;
+    color: #34d6a4;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.welcome h1 {
+    font-size: 27px;
+    margin: 8px 0;
+}
+
+.muted {
+    color: #8492a6;
+    font-size: 13px;
+}
+
+.market-status {
+    color: #39d6a8;
+    font-size: 12px;
+    background: #15342f;
+    padding: 10px 13px;
+    border-radius: 6px;
+}
+
+.balance-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card,
+.panel {
+    background: #101827;
+    border: 1px solid #253044;
+    border-radius: 10px;
+}
+
+.stat-card {
+    padding: 22px;
+}
+
+.stat-card p {
+    color: #8492a6;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-size: 23px;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+.panel {
+    padding: 22px;
+    margin-bottom: 25px;
+    scroll-margin-top: 90px;
+}
+
+.panel h2 {
+    font-size: 19px;
+    margin-bottom: 17px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    margin-bottom: 6px;
+}
+
+#search,
+.trade-form input,
+.trade-form select {
+    background: #0a1220;
+    border: 1px solid #344258;
+    color: white;
+    padding: 12px;
+    border-radius: 6px;
+    outline: none;
+}
+
+#search {
+    width: 220px;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th, td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #253044;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+th {
+    color: #8290a5;
+    font-weight: normal;
+}
+
+td {
+    color: #e2e8f0;
+}
+
+.asset-name {
+    font-weight: bold;
+}
+
+.change-up {
+    color: #31d69e;
+}
+
+.change-down {
+    color: #f36c75;
+}
+
+.action-btn {
+    border: 0;
+    background: #173b35;
+    color: #37d7a5;
+    padding: 8px 13px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.trade-form {
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.trade-form label {
+    font-size: 13px;
+    color: #aab6c8;
+}
+
+.trade-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.trade-buttons button {
+    flex: 1;
+    padding: 13px;
+    border: 1px solid #344258;
+    border-radius: 6px;
+    background: #182438;
+    color: white;
+    cursor: pointer;
+}
+
+.buy.selected {
+    background: #126c50;
+    border-color: #24c992;
+}
+
+.sell.selected {
+    background: #873d49;
+    border-color: #ef6574;
+}
+
+.price-info {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1px solid #253044;
+    font-size: 13px;
+}
+
+.execute {
+    background: #16b88a;
+    color: #071a17;
+    padding: 15px;
+    border: 0;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.execute:hover {
+    background: #36d5a8;
+}
+
+.message {
+    font-size: 13px;
+    min-height: 18px;
+}
+
+.message.success {
+    color: #39d6a8;
+}
+
+.message.error {
+    color: #ff7b83;
+}
+
+.close-btn {
+    background: #713944;
+    color: white;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.empty {
+    color: #8492a6;
+    padding: 20px;
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #718096;
+    background: #101827;
+    font-size: 12px;
+}
+
+button {
+    font-family: inherit;
+}
+
+@media (max-width: 1000px) {
+    .balance-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .topbar {
+        padding: 0 12px;
+        height: 65px;
+    }
+
+    .topbar h2 {
+        font-size: 15px;
+    }
+
+    .demo-label {
+        font-size: 9px;
+        padding: 8px;
+    }
+
+    .top-actions {
+        gap: 7px;
+    }
+
+    .sidebar {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+        padding: 8px;
+        border-right: 0;
+        border-bottom: 1px solid #253044;
+    }
+
+    .sidebar a {
+        white-space: nowrap;
+        margin: 0 3px;
+        padding: 11px;
+        font-size: 12px;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .balance-grid {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h2 {
+        font-size: 19px;
+    }
+
+    .welcome h1 {
+        font-size: 22px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #search {
+        width: 100%;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+}

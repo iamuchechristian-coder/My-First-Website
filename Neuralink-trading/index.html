@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Neuralink Trading | Demo Broker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="logo">N<span>T</span></div>
+
+    <h2>Neuralink <span>Trading</span></h2>
+
+    <div class="top-actions">
+
+        <span class="demo-label">DEMO ACCOUNT</span>
+
+        <button id="resetBtn" class="reset-btn">Reset</button>
+
+    </div>
+
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <a class="active" href="#dashboard">▦ Dashboard</a>
+
+        <a href="#markets">◈ Markets</a>
+
+        <a href="#trade">⇄ Trade</a>
+
+        <a href="#portfolio">▤ Portfolio</a>
+
+        <a href="#history">◷ Trade History</a>
+
+    </aside>
+
+    <main class="main-content">
+
+        <section id="dashboard">
+
+            <div class="welcome">
+
+                <div>
+
+                    <p class="muted">WELCOME BACK</p>
+
+                    <h1>Trading Dashboard</h1>
+
+                    <p class="muted">Your demo trading account overview.</p>
+
+                </div>
+
+                <span class="market-status">● DEMO MODE</span>
+
+            </div>
+
+            <div class="balance-grid">
+
+                <div class="stat-card">
+
+                    <p>Account Balance</p>
+
+                    <h2 id="balance">$10,000.00</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <p>Equity</p>
+
+                    <h2 id="equity">$10,000.00</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <p>Open Positions</p>
+
+                    <h2 id="positionCount">0</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <p>Unrealized P/L</p>
+
+                    <h2 id="profitLoss">$0.00</h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="markets" class="panel">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>Market Watch</h2>
+
+                    <p class="muted">Illustrative simulated prices</p>
+
+                </div>
+
+                <input id="search" type="text"
+
+                       placeholder="Search markets...">
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Asset</th>
+
+                            <th>Category</th>
+
+                            <th>Price</th>
+
+                            <th>Change</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="marketTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section id="trade" class="panel">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>Place a Trade</h2>
+
+                    <p class="muted">Practise with virtual funds.</p>
+
+                </div>
+
+            </div>
+
+            <div class="trade-form">
+
+                <label>Select Asset</label>
+
+                <select id="assetSelect"></select>
+
+                <label>Trade Direction</label>
+
+                <div class="trade-buttons">
+
+                    <button id="buyBtn" class="buy selected">BUY</button>
+
+                    <button id="sellBtn" class="sell">SELL</button>
+
+                </div>
+
+                <label>Quantity</label>
+
+                <input id="quantity" type="number"
+
+                       min="0.000001" step="any" value="1">
+
+                <div class="price-info">
+
+                    <span>Market Price</span>
+
+                    <strong id="tradePrice">$0.00</strong>
+
+                </div>
+
+                <div class="price-info">
+
+                    <span>Estimated Value</span>
+
+                    <strong id="estimatedValue">$0.00</strong>
+
+                </div>
+
+                <button id="executeBtn" class="execute">
+
+                    Execute Demo Trade
+
+                </button>
+
+                <p id="tradeMessage" class="message"></p>
+
+            </div>
+
+        </section>
+
+        <section id="portfolio" class="panel">
+
+            <h2>Open Positions</h2>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Asset</th>
+
+                            <th>Direction</th>
+
+                            <th>Quantity</th>
+
+                            <th>Entry Price</th>
+
+                            <th>Current P/L</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="positionsTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section id="history" class="panel">
+
+            <h2>Trade History</h2>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Asset</th>
+
+                            <th>Direction</th>
+
+                            <th>Quantity</th>
+
+                            <th>Entry</th>
+
+                            <th>Exit</th>
+
+                            <th>Profit/Loss</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="historyTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<footer>
+
+    Neuralink Trading © 2026 · Educational demo only.
+
+    All market prices are simulated.
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
